@@ -1,0 +1,25 @@
+# BLOwatch - MediaMTX Köprü Ayarı
+# RTSP kameraları tarayıcı/Electron/Android/iOS için WebRTC ve HLS'ye çevirir.
+# Kullanım: ./mediamtx server/mediamtx.yml
+
+logLevel: info
+api: yes
+apiAddress: 127.0.0.1:9997
+
+rtsp: yes
+rtspAddress: :8554
+
+hls: yes
+hlsAddress: :8888
+hlsAllowOrigin: '*'
+
+webrtc: yes
+webrtcAddress: :8889
+webrtcAllowOrigin: '*'
+
+paths:
+  # Örnek kameralar (Kendi bilgilerinizi yerel olarak girin, GitHub'a şifre yüklemeyin!)
+  # tapo_salon:
+  #   source: rtsp://kullanici:sifre@192.168.1.125:554/stream1
+  #   sourceOnDemand: yes
+  all_others:

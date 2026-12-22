@@ -1,0 +1,63 @@
+{
+  "name": "blowatch",
+  "version": "2.0.2",
+  "description": "BLOwatch - RTSP Kamera Takip ve Zamanlanmis MP4 Kayit Programi",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "bridge": "node server/bridge.js",
+    "build:win": "electron-builder --win --x64 --publish never",
+    "build:mac": "electron-builder --mac --publish never",
+    "cap:sync": "npx cap sync",
+    "cap:android": "npx cap add android || true && npx cap sync android",
+    "cap:ios": "npx cap add ios || true && npx cap sync ios"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/ios": "^6.1.2",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.blowatch.nvr",
+    "productName": "BLOwatch",
+    "files": [
+      "web/**/*",
+      "electron/**/*",
+      "server/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "icon": "assets/icon.png",
+      "category": "public.app-category.video",
+      "target": [
+        "dmg"
+      ]
+    },
+    "publish": null
+  }
+}

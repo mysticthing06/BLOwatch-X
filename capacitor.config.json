@@ -1,0 +1,16 @@
+{
+  "appId": "com.blowatch.nvr",
+  "appName": "BLOwatch",
+  "webDir": "web",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#070b12",
+      "launchShowDuration": 1200
+    }
+  }
+}
